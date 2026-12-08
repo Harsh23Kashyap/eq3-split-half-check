@@ -1,0 +1,4 @@
+# structural numbers: the paper identifier
+2610.00651
+# license version: CC BY 4.0
+4.0

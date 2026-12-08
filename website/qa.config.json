@@ -1,0 +1,16 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["split-half-check-prefs"],
+  "colorSchemes": ["dark"],
+  "steps": [
+    {"name": "pick gaia", "actions": [{"click": "input[data-bench=gaia]"}], "expect": [{"text": ["#result", "Selected: gaia"]}, {"text": ["#result", "-0.044"]}]},
+    {"name": "compare with onlinemind2web", "actions": [{"select": ["#compare", "onlinemind2web"]}], "expect": [{"text": ["#result", "Compared: onlinemind2web"]}, {"text": ["#reading", "onlinemind2web"]}]},
+    {"name": "open evidence", "actions": [{"click": "details:nth-of-type(3) summary"}], "expect": [{"visible": "#claims li"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "export": {"trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "minTabStops": 8
+}

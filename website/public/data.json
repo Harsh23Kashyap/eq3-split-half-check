@@ -1,0 +1,199 @@
+{
+ "schema": 1,
+ "package_version": "1.0.0",
+ "claims": [
+  {
+   "id": "C1",
+   "text": "On 4 held-out benchmarks, observed split-half agreement was on average 0.197 below the Eq. 3 prediction: pooled D = -0.197, 95% interval -0.431 to 0.037.",
+   "display_values": [
+    "4",
+    "0.197",
+    "-0.197",
+    "95",
+    "-0.431",
+    "0.037",
+    "3"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "The result is inconclusive by the sealed protocol rules: the hypothesis needed the upper bound below -0.15, and it is 0.037.",
+   "display_values": [
+    "-0.15",
+    "0.037",
+    "0.15"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "The interval half-width is 0.234, under the 0.30 precision floor.",
+   "display_values": [
+    "0.234",
+    "0.30"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "Per benchmark, d = R - P was -0.281 for corebench_hard, -0.044 for gaia, 0.102 for onlinemind2web and -0.566 for scicode.",
+   "display_values": [
+    "-0.281",
+    "-0.044",
+    "0.102",
+    "-0.566"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "Eq. 3 predicted 0.879, 0.004, 0.019 and 0.836; observed agreement was 0.598, -0.040, 0.121 and 0.270, with 21, 13, 10 and 10 models and 45, 165, 300 and 65 tasks.",
+   "display_values": [
+    "0.879",
+    "0.004",
+    "0.019",
+    "0.836",
+    "0.598",
+    "-0.040",
+    "0.121",
+    "0.270",
+    "21",
+    "13",
+    "10",
+    "45",
+    "165",
+    "300",
+    "65",
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "Observed agreement intervals were 0.292 to 0.810, -0.598 to 0.465, -0.415 to 0.536 and -0.296 to 0.804.",
+   "display_values": [
+    "0.292",
+    "0.810",
+    "-0.598",
+    "0.465",
+    "-0.415",
+    "0.536",
+    "-0.296",
+    "0.804"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "The MA share of the Eq. 3 error term was 0.105, 0.953, 0.914 and 0.408; the two largest misses have the two smaller shares, a pattern at n = 4, not a test.",
+   "display_values": [
+    "0.105",
+    "0.953",
+    "0.914",
+    "0.408",
+    "4"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "On 3 development benchmarks the reimplementation kept the paper's ordering of Eq. 4, Eq. 3 and Eq. 8 on 3 of 3, but matched Eq. 3 values within 0.15 on 1 of 3; on one the VB fit gave 0.005 where the paper reports 0.54.",
+   "display_values": [
+    "3",
+    "4",
+    "8",
+    "1",
+    "0.15",
+    "0.005",
+    "0.54"
+   ]
+  },
+  {
+   "id": "C9",
+   "text": "A separate validator recomputed Eq. 3, d and pooled D from raw rows and rejected 8 of 8 planted corruptions.",
+   "display_values": [
+    "3",
+    "8"
+   ]
+  },
+  {
+   "id": "C10",
+   "text": "A clean rerun of 2 of 4 benchmarks matched 26 of 26 compared fields within 0.01 (largest difference 1.7e-6); gaia and onlinemind2web are not rerun.",
+   "display_values": [
+    "2",
+    "4",
+    "26",
+    "0.01",
+    "1.7e-6"
+   ]
+  },
+  {
+   "id": "C11",
+   "text": "The first sealed run was stopped by a 3600 s driver timeout after 2 of 4 benchmarks (corebench_hard 135.6 s, gaia 1870.7 s); Amendment 1 ran the other 2 with the same sealed functions and seeds.",
+   "display_values": [
+    "3600",
+    "2",
+    "4",
+    "1",
+    "135.6",
+    "1870.7"
+   ]
+  },
+  {
+   "id": "C12",
+   "text": "Rerunning gaia and onlinemind2web (about 75 minutes) and NUTS fits are unrun.",
+   "display_values": [
+    "75"
+   ]
+  }
+ ],
+ "source": "results/extension-a1/extension.json",
+ "rows": [
+  {
+   "benchmark": "corebench_hard",
+   "n_models": 21,
+   "n_tasks": 45,
+   "P": "0.879",
+   "R": "0.598",
+   "R_lo": "0.292",
+   "R_hi": "0.810",
+   "d": "-0.281",
+   "ma_share": "0.105"
+  },
+  {
+   "benchmark": "gaia",
+   "n_models": 13,
+   "n_tasks": 165,
+   "P": "0.004",
+   "R": "-0.040",
+   "R_lo": "-0.598",
+   "R_hi": "0.465",
+   "d": "-0.044",
+   "ma_share": "0.953"
+  },
+  {
+   "benchmark": "onlinemind2web",
+   "n_models": 10,
+   "n_tasks": 300,
+   "P": "0.019",
+   "R": "0.121",
+   "R_lo": "-0.415",
+   "R_hi": "0.536",
+   "d": "0.102",
+   "ma_share": "0.914"
+  },
+  {
+   "benchmark": "scicode",
+   "n_models": 10,
+   "n_tasks": 65,
+   "P": "0.836",
+   "R": "0.270",
+   "R_lo": "-0.296",
+   "R_hi": "0.804",
+   "d": "-0.566",
+   "ma_share": "0.408"
+  }
+ ],
+ "pooled": {
+  "D": "-0.197",
+  "D_lo": "-0.431",
+  "D_hi": "0.037",
+  "half_width": "0.234"
+ },
+ "data_sha256": "8e5a405469c47a765fa14984bca9f4ab325afc68b53aed2888c6a7a08c320393"
+}

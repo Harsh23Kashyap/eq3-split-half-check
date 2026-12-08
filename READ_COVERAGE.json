@@ -1,0 +1,102 @@
+{
+ "paper": {
+  "title": "Agent Evaluation Reliability: More Tasks Won't (Always) Fix An Agent Leaderboard",
+  "version": "arXiv 2610.00651v1",
+  "url": "https://arxiv.org/abs/2610.00651v1",
+  "pdf_sha256": "231ca4551516682b25d7d38462fdda47bb7a546a149b680c5547ee79a9ac83f2"
+ },
+ "depth": "express",
+ "sections_read": [
+  "Abstract",
+  "1 Introduction",
+  "2 Related Work and Background",
+  "3 Reliability and Generalizability for Agent Leaderboards (3.1 to 3.5)",
+  "4 Data",
+  "5 Results and Practical Recommendations (5.1 to 5.4)",
+  "6 Conclusion",
+  "Reproducibility and AI use statements",
+  "C Methods, Estimation, and Computational Details (C.1.1 to C.1.4)",
+  "Table 16 (F)",
+  "G.3 Why estimation method changes conclusions"
+ ],
+ "pages_total": 50,
+ "pages_read": 17,
+ "pages_skimmed": 33,
+ "pages_read_list": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  21,
+  22,
+  23,
+  24,
+  39,
+  45,
+  46
+ ],
+ "figures_total": null,
+ "figures_inspected": [
+  "Figure 1 (page 7, rendered as image)",
+  "Table 1 (page 5)",
+  "Table 2 (page 6)",
+  "Table 8 (page 24)",
+  "Table 16 (page 39)"
+ ],
+ "code": {
+  "repo": "https://github.com/hardy-education/scaffold_eval",
+  "commit": "e7ec46439b68badb3f87e55230bcf128c76a992a",
+  "license": "MIT",
+  "files_read": [
+   {
+    "path": "README.md",
+    "lines": 317
+   },
+   {
+    "path": "install.R",
+    "lines": 30
+   },
+   {
+    "path": "data/README.md",
+    "lines": 40
+   },
+   {
+    "path": "R/gtheory.R",
+    "lines": 116
+   },
+   {
+    "path": "scripts/02_benchmark_reliability.R",
+    "lines": 80
+   },
+   {
+    "path": "LICENSE",
+    "lines": 21
+   }
+  ]
+ },
+ "excluded": [
+  {
+   "path": "R/fit.R, R/formulas.R, R/ranks.R, R/cost.R, R/disco.R, R/harbor.R, R/external.R",
+   "reason": "not on the per-benchmark reliability path, or the fit is reimplemented rather than run"
+  },
+  {
+   "path": "scripts/01,03 to 09",
+   "reason": "pooled fit, ranks, Harbor, external validation and cost analyses are not reproduced"
+  },
+  {
+   "path": "paper pages 11 to 20, 25 to 38, 40 to 44, 47 to 50",
+   "reason": "references, dataset descriptions, ablations, connectivity, other tables; skimmed, nothing claimed from them"
+  }
+ ],
+ "open_questions": [
+  "Table 16 Eq. 3 values: confirm the design used (observed task count per benchmark with n_a = 1, as the ceiling code uses n_scaffolds = 1) by reading the rest of scripts/02 and R/gtheory.R dstudy() before freezing the protocol",
+  "Are Table 16 entries posterior medians of per-draw reliability (stated for Figure 1) or computed otherwise",
+  "figures_total not counted; set it when the full figure list is needed"
+ ]
+}

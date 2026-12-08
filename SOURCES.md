@@ -1,0 +1,7 @@
+# Sources
+
+- Paper: Hardy, Azam, Reuel, Kochenderfer, Koyejo, "Agent Evaluation Reliability: More Tasks Won't (Always) Fix An Agent Leaderboard", arXiv 2610.00651v1 (30 Sep 2026), https://arxiv.org/abs/2610.00651v1. PDF sha256 231ca4551516682b25d7d38462fdda47bb7a546a149b680c5547ee79a9ac83f2. arXiv license not recorded. Used for the method, the reported numbers and the selection.
+- Code: https://github.com/hardy-education/scaffold_eval, commit e7ec46439b68badb3f87e55230bcf128c76a992a, MIT license (LICENSE sha256 9f1abe28a25b5f6f95c58a81a647de3fa72ff6388d228c59bddd079255709989). Read as reference for the reliability formulas; not run (R and CmdStan are not installed).
+- Data: data/hal_response_matrix.csv from the same commit, sha256 3878c719e2bf0364aadfa40c1ba94ec39284d82b97e1a345bf254f479899c185, 29,923 rows, shipped under the repo's MIT license and taken from the public HAL leaderboard release, https://hal.cs.princeton.edu/. Input for the reproduction.
+- Second candidate, screened only: Luetzow, Eichelbeck, Kochenderfer, Althoff, "Zono-Conformal Prediction", arXiv 2508.11025v3 (JMLR 26), https://arxiv.org/abs/2508.11025v3. PDF sha256 e010b137468c8a84852ea5a9e648709aaaacb27c29501d7733e5db7c19b50b29. Used for the selection only.
+- Arxiv metadata: https://export.arxiv.org/api/query?id_list=2610.00651,2508.11025 (fetched 2026-12-06), used to confirm titles, versions and author lists.

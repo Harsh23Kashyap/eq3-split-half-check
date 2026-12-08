@@ -1,0 +1,276 @@
+{
+ "validator": "validate/validate_extension.py",
+ "inputs": {
+  "results/extension-a1/extension.json": "26063ea427dc4938b718941b6c69f960674bab57ecf676359d7f4f3a7346bd8e",
+  "results/extension-a1/progress.jsonl": "6f1d51a0668e75b5fb9c13db340de3b85a1efaf0f559048c63d51200d1dacd46",
+  "results/extension/progress.jsonl": "bb5c7af5479f2fd9a42bb98c6d0d33475acc74f3277da97167b4641d1fafb9ec",
+  "results/extension-a1/onlinemind2web.json": "cbc77380bd595c1d168bdb1558dc1cabe7b41ef9cc319fe0adb4d43a70372ad7",
+  "results/extension-a1/scicode.json": "99b9b942d74d9d60f793add1408811eabc203029a9a6832b46a54d1868e3bc34",
+  "PROTOCOL.md": "2b3acf93f929ec87f5cf79c3efe2ea4c3dc371f88ad89da90851a5d1b4c46fac",
+  "AMENDMENT-1.md": "7fbee62286a6bc5f3bb988a645c4d003af02e0ada4f0091188172bff90f573d5",
+  "../../cache/repos/scaffold_eval/data/hal_response_matrix.csv": "3878c719e2bf0364aadfa40c1ba94ec39284d82b97e1a345bf254f479899c185"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "data sha256 equals PROTOCOL.md",
+   "ok": true,
+   "detail": "3878c719e2bf"
+  },
+  {
+   "name": "onlinemind2web: per-benchmark file equals its progress row",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "scicode: per-benchmark file equals its progress row",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "split of rows: attempt 1 holds corebench_hard, gaia; amendment 1 holds onlinemind2web, scicode",
+   "ok": true,
+   "detail": "['corebench_hard', 'gaia'] / ['onlinemind2web', 'scicode']"
+  },
+  {
+   "name": "amendment and source fields named",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "cohort membership and order equal PROTOCOL.md",
+   "ok": true,
+   "detail": "['corebench_hard', 'gaia', 'onlinemind2web', 'scicode']"
+  },
+  {
+   "name": "no development-slice benchmark in the cohort",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "n_benchmarks equals row count 4",
+   "ok": true,
+   "detail": "4 field, 4 rows"
+  },
+  {
+   "name": "corebench_hard: row identical to its raw source row",
+   "ok": true,
+   "detail": "attempt 1 progress"
+  },
+  {
+   "name": "corebench_hard: n_tasks equals distinct tasks in data",
+   "ok": true,
+   "detail": "45 vs 45"
+  },
+  {
+   "name": "corebench_hard: n_models equals models with 2 or more scaffolds",
+   "ok": true,
+   "detail": "21 vs data 21 vs protocol 21"
+  },
+  {
+   "name": "corebench_hard: 6 non-negative variance components",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "corebench_hard: Eq. 3 at n_i/2, n_a=1 recomputed",
+   "ok": true,
+   "detail": "0.878754 vs 0.8787537659839523"
+  },
+  {
+   "name": "corebench_hard: d = R - P",
+   "ok": true,
+   "detail": "-0.280645"
+  },
+  {
+   "name": "corebench_hard: r_lo <= R <= r_hi within [-1, 1]",
+   "ok": true,
+   "detail": "0.292 0.598 0.810"
+  },
+  {
+   "name": "gaia: row identical to its raw source row",
+   "ok": true,
+   "detail": "attempt 1 progress"
+  },
+  {
+   "name": "gaia: n_tasks equals distinct tasks in data",
+   "ok": true,
+   "detail": "165 vs 165"
+  },
+  {
+   "name": "gaia: n_models equals models with 2 or more scaffolds",
+   "ok": true,
+   "detail": "13 vs data 13 vs protocol 13"
+  },
+  {
+   "name": "gaia: 6 non-negative variance components",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "gaia: Eq. 3 at n_i/2, n_a=1 recomputed",
+   "ok": true,
+   "detail": "0.004382 vs 0.004382204617418768"
+  },
+  {
+   "name": "gaia: d = R - P",
+   "ok": true,
+   "detail": "-0.044241"
+  },
+  {
+   "name": "gaia: r_lo <= R <= r_hi within [-1, 1]",
+   "ok": true,
+   "detail": "-0.598 -0.040 0.465"
+  },
+  {
+   "name": "onlinemind2web: row identical to its raw source row",
+   "ok": true,
+   "detail": "amendment 1 progress"
+  },
+  {
+   "name": "onlinemind2web: n_tasks equals distinct tasks in data",
+   "ok": true,
+   "detail": "300 vs 300"
+  },
+  {
+   "name": "onlinemind2web: n_models equals models with 2 or more scaffolds",
+   "ok": true,
+   "detail": "10 vs data 10 vs protocol 10"
+  },
+  {
+   "name": "onlinemind2web: 6 non-negative variance components",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "onlinemind2web: Eq. 3 at n_i/2, n_a=1 recomputed",
+   "ok": true,
+   "detail": "0.018921 vs 0.0189206912709442"
+  },
+  {
+   "name": "onlinemind2web: d = R - P",
+   "ok": true,
+   "detail": "0.102466"
+  },
+  {
+   "name": "onlinemind2web: r_lo <= R <= r_hi within [-1, 1]",
+   "ok": true,
+   "detail": "-0.415 0.121 0.536"
+  },
+  {
+   "name": "scicode: row identical to its raw source row",
+   "ok": true,
+   "detail": "amendment 1 progress"
+  },
+  {
+   "name": "scicode: n_tasks equals distinct tasks in data",
+   "ok": true,
+   "detail": "65 vs 65"
+  },
+  {
+   "name": "scicode: n_models equals models with 2 or more scaffolds",
+   "ok": true,
+   "detail": "10 vs data 10 vs protocol 10"
+  },
+  {
+   "name": "scicode: 6 non-negative variance components",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "scicode: Eq. 3 at n_i/2, n_a=1 recomputed",
+   "ok": true,
+   "detail": "0.836132 vs 0.8361319409659648"
+  },
+  {
+   "name": "scicode: d = R - P",
+   "ok": true,
+   "detail": "-0.565955"
+  },
+  {
+   "name": "scicode: r_lo <= R <= r_hi within [-1, 1]",
+   "ok": true,
+   "detail": "-0.296 0.270 0.804"
+  },
+  {
+   "name": "pooled D, interval and half-width recomputed",
+   "ok": true,
+   "detail": "{\"D\": -0.197094, \"D_lo\": -0.43144, \"D_hi\": 0.037253, \"half_width\": 0.234346}"
+  },
+  {
+   "name": "half-width under the 0.30 floor",
+   "ok": true,
+   "detail": "0.2343"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: swap the first two rows",
+   "rejected": true,
+   "first_failed_check": "cohort membership and order equal PROTOCOL.md",
+   "failed_with_raw_also_corrupted": "cohort membership and order equal PROTOCOL.md"
+  },
+  {
+   "name": "score change: scicode R and d raised by 0.05",
+   "rejected": true,
+   "first_failed_check": "scicode: row identical to its raw source row",
+   "failed_with_raw_also_corrupted": "pooled D, interval and half-width recomputed"
+  },
+  {
+   "name": "score change: corebench_hard upper bound lowered by 0.02",
+   "rejected": true,
+   "first_failed_check": "corebench_hard: row identical to its raw source row",
+   "failed_with_raw_also_corrupted": "pooled D, interval and half-width recomputed"
+  },
+  {
+   "name": "membership change: drop scicode and repool",
+   "rejected": true,
+   "first_failed_check": "cohort membership and order equal PROTOCOL.md",
+   "failed_with_raw_also_corrupted": "cohort membership and order equal PROTOCOL.md"
+  },
+  {
+   "name": "membership change: onlinemind2web replaced by an excluded benchmark",
+   "rejected": true,
+   "first_failed_check": "cohort membership and order equal PROTOCOL.md",
+   "failed_with_raw_also_corrupted": "cohort membership and order equal PROTOCOL.md"
+  },
+  {
+   "name": "label flip: gaia and onlinemind2web labels swapped",
+   "rejected": true,
+   "first_failed_check": "cohort membership and order equal PROTOCOL.md",
+   "failed_with_raw_also_corrupted": "cohort membership and order equal PROTOCOL.md"
+  },
+  {
+   "name": "label flip: sign of gaia d flipped",
+   "rejected": true,
+   "first_failed_check": "gaia: row identical to its raw source row",
+   "failed_with_raw_also_corrupted": "gaia: d = R - P"
+  },
+  {
+   "name": "variance component change: corebench_hard MA doubled",
+   "rejected": true,
+   "first_failed_check": "corebench_hard: row identical to its raw source row",
+   "failed_with_raw_also_corrupted": "corebench_hard: Eq. 3 at n_i/2, n_a=1 recomputed"
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": -0.19709365918864827,
+  "D_lo": -0.4314399270560348,
+  "D_hi": 0.03725260867873825,
+  "half_width": 0.23434626786738652,
+  "verdict_by_protocol_rules": "inconclusive",
+  "per_benchmark_d": {
+   "corebench_hard": -0.2806450861680042,
+   "gaia": -0.044240597614980545,
+   "onlinemind2web": 0.10246590150676452,
+   "scicode": -0.5659548544783728
+  },
+  "per_benchmark_P": {
+   "corebench_hard": 0.8787537659839523,
+   "gaia": 0.004382204617418768,
+   "onlinemind2web": 0.0189206912709442,
+   "scicode": 0.8361319409659648
+  }
+ },
+ "not_checked": "R and its bootstrap interval are not recomputed from the data: that needs the seeded split and bootstrap stream, which only the clean rerun (results/rerun.json) re-derives."
+}

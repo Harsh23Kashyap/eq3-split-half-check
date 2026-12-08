@@ -1,0 +1,21 @@
+{
+ "ran": true,
+ "command": "./environment/.venv/bin/python ./scripts/amendment1_drive.py",
+ "started": "2026-12-06T03:45:42+0530",
+ "finished": "2026-12-06T04:30:48+0530",
+ "exit_code": 0,
+ "outputs": [
+  "results/extension-a1/extension.json",
+  "results/extension-a1/progress.jsonl",
+  "results/extension/progress.jsonl",
+  "results/extension-a1/receipts/onlinemind2web.json.gz",
+  "results/extension-a1/receipts/scicode.json.gz"
+ ],
+ "receipts": 3,
+ "amendment": "AMENDMENT-1.md",
+ "attempt1": {
+  "record": "results/extension/extension-run.attempt1.json",
+  "timed_out": true,
+  "receipt": "results/extension/receipts/run_extension.json.gz"
+ }
+}

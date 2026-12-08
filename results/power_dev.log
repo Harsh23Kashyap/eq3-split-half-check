@@ -1,0 +1,7 @@
+./scripts/../src/splithalf.py:42: RuntimeWarning: Mean of empty slice
+  r_mean = float(np.nanmean(rs))
+./environment/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1409: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+{"benchmark": "assistantbench", "eq3_pred_half": 0.1741777809192853, "n_models": 12, "r_mean": 0.04638113749826072, "r_lo": -0.4984633962468873, "r_hi": 0.6405449171772382, "ci_half_width": 0.5695041567120627}
+{"benchmark": "swebench_verified_mini", "eq3_pred_half": 0.004528974721669593, "n_models": 2, "r_mean": NaN, "r_lo": NaN, "r_hi": NaN, "ci_half_width": NaN}
+{"benchmark": "taubench_airline", "eq3_pred_half": 0.6380842526198907, "n_models": 13, "r_mean": -0.0652628498716632, "r_lo": -0.537250193480348, "r_hi": 0.36735118392891725, "ci_half_width": 0.4523006887046326}

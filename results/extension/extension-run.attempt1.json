@@ -1,0 +1,15 @@
+{
+ "ran": true,
+ "command": "./environment/.venv/bin/python ./scripts/run_extension.py",
+ "started": "2026-12-06T02:44:41+0530",
+ "finished": "2026-12-06T03:44:41+0530",
+ "exit_code": null,
+ "timed_out": true,
+ "outputs": [
+  "results/extension/extension.json",
+  "results/extension/progress.jsonl",
+  "results/extension/receipts/run_extension.json.gz"
+ ],
+ "receipts": 1,
+ "failure_kept": "results/extension/receipts/run_extension.json.gz"
+}

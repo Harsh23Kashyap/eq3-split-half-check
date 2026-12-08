@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>Split-half check of an agent leaderboard reliability formula</title>
+  <meta name="description" content="Does Eq. 3 of an agent evaluation reliability paper predict the agreement seen between two disjoint task halves? An independent check on held-out HAL benchmarks.">
+  <script type="module" crossorigin src="/eq3-split-half-check/assets/main-CQWRT-DW.js"></script>
+  <link rel="stylesheet" crossorigin href="/eq3-split-half-check/assets/main-hxXIK_yY.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <p class="kicker">Independent study of arXiv 2610.00651, agent evaluation reliability</p>
+  </header>
+  <main id="main">
+    <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" hidden>
+      <p>The saved results could not be loaded. The file data.json was missing or not valid, so no numbers are shown.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+    <div id="app" hidden>
+      <section class="lead" aria-labelledby="q">
+        <div class="lead-text">
+          <h1 id="q">Does the paper's reliability formula predict how well two halves of a benchmark agree?</h1>
+          <p class="finding">On 4 held-out benchmarks, the observed agreement between two disjoint task halves was on average 0.197 below the Eq. 3 prediction: pooled D = <span class="fig">-0.197</span>, 95% interval <span class="fig">-0.431</span> to <span class="fig">0.037</span>.</p>
+          <p>By our sealed protocol that is inconclusive. The hypothesis needed the upper bound below <span class="fig">-0.15</span>, and it is <span class="fig">0.037</span>.</p>
+          <p class="control">Control: the Eq. 3 prediction from the same fit on the same data, the hollow dot on each row of the chart.</p>
+          <p class="example">Saved example: on scicode, with 10 models and 65 tasks, Eq. 3 predicted <span class="fig">0.836</span> and the two halves agreed at <span class="fig">0.270</span>.</p>
+          <p><a class="action" href="#check">Check one benchmark</a></p>
+        </div>
+        <figure class="chart-card" aria-labelledby="chart-cap">
+          <div id="chart" class="scroll-region" role="region" aria-label="Predicted and observed agreement per benchmark" tabindex="0"></div>
+          <figcaption id="chart-cap">Held-out benchmarks. Hollow dot: Eq. 3 prediction P at half the tasks and one scaffold. Square and whisker: observed split-half agreement R with its 95% interval. The terracotta mark joins them; its length is d = R - P.</figcaption>
+          <div class="play-row">
+            <button id="play" type="button">Play</button>
+            <span id="playstate" aria-live="polite">paused</span>
+          </div>
+        </figure>
+      </section>
+
+      <section aria-labelledby="paper">
+        <h2 id="paper">The paper: how reliable is an agent leaderboard ranking</h2>
+        <p>Hardy, Azam, Reuel, Kochenderfer and Koyejo ask how much a ranking of AI agents would change if the benchmark tasks were drawn again or the agents ran in a different scaffold, the code around a model that turns it into an agent. They take pass and fail outcomes from the public HAL leaderboard and split their variation into parts due to tasks, models, scaffolds and the interactions between them.</p>
+        <p>From those parts the paper computes reliability coefficients. Eq. 4 scores rankings of model and scaffold pairs. Eq. 3 scores rankings of the models themselves when each runs under one scaffold. Eq. 8 is the ceiling Eq. 3 approaches as the task count grows. The paper reports that pair rankings are reliable, that model rankings under one scaffold often are not, and that adding tasks cannot lift Eq. 3 past its Eq. 8 ceiling.</p>
+      </section>
+
+      <section aria-labelledby="ours">
+        <h2 id="ours">Our work</h2>
+        <h3 id="repro">Reproduction on 3 development benchmarks</h3>
+        <p>We reimplemented the paper's model in Python and fitted it by variational Bayes, not with the authors' R and Stan code. On assistantbench, swebench_verified_mini and taubench_airline, it kept the paper's ordering of Eq. 4, Eq. 3 and Eq. 8 on 3 of 3, but matched the paper's Eq. 3 values within 0.15 on 1 of 3. On swebench_verified_mini the fit gave 0.005, a gap of up to 0.54 from the paper. Verdict: partial pass, so everything below tests our fit of Eq. 3, not the paper's own estimates.</p>
+
+        <h3 id="ext">Extension on 4 held-out benchmarks</h3>
+        <p>The paper reports Eq. 3 but does not compare it with an observed resample, and this study makes that comparison. For each benchmark we split the tasks into two disjoint halves many times, scored each model on one half under one scaffold and on the other half under a different scaffold, and took the correlation of the two sets of scores as R. We compared R with Eq. 3 at half the task count, P. The 4 benchmarks were fixed by a rule written before any result was seen.</p>
+        <div class="scroll-region" role="region" aria-label="Per benchmark results table" tabindex="0">
+          <table>
+            <caption>Held-out benchmarks: prediction, observation and the difference</caption>
+            <thead><tr><th scope="col">Benchmark</th><th scope="col">Models</th><th scope="col">Tasks</th><th scope="col">P</th><th scope="col">R (95% interval)</th><th scope="col">d</th><th scope="col">MA share</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">corebench_hard</th><td>21</td><td>45</td><td>0.879</td><td>0.598 (0.292 to 0.810)</td><td>-0.281</td><td>0.105</td></tr>
+              <tr><th scope="row">gaia</th><td>13</td><td>165</td><td>0.004</td><td>-0.040 (-0.598 to 0.465)</td><td>-0.044</td><td>0.953</td></tr>
+              <tr><th scope="row">onlinemind2web</th><td>10</td><td>300</td><td>0.019</td><td>0.121 (-0.415 to 0.536)</td><td>0.102</td><td>0.914</td></tr>
+              <tr><th scope="row">scicode</th><td>10</td><td>65</td><td>0.836</td><td>0.270 (-0.296 to 0.804)</td><td>-0.566</td><td>0.408</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Pooled over the 4 benchmarks, D = -0.197 with a 95% interval of -0.431 to 0.037. The half-width is 0.234, under the 0.30 precision floor we set. The interval leaves the tie band of plus or minus 0.15, so this is not a tie, and its lower bound is below -0.15, so it does not contradict the hypothesis either.</p>
+        <p>MA share is the part of the Eq. 3 error that comes from the model by scaffold term. The two largest misses, corebench_hard and scicode, have the two smaller shares, 0.105 and 0.408. With n = 4 this is a pattern, not a test.</p>
+
+        <h3 id="check">Application: check one held-out benchmark</h3>
+        <p>Pick a benchmark to see its saved numbers, pick a second to compare, then download a check record. The file carries the data hash and claim ids, and a bundled checker confirms every value against the saved data.</p>
+        <div class="app-grid">
+          <fieldset class="chooser">
+            <legend>Benchmark</legend>
+            <div id="choices"></div>
+          </fieldset>
+          <div class="evidence">
+            <div class="compare-row">
+              <label for="compare">Compare with</label>
+              <select id="compare"></select>
+            </div>
+            <div id="result" class="cards" aria-live="polite"></div>
+            <p id="reading" class="reading"></p>
+            <button id="export" type="button">Download check record</button>
+            <p class="note">Only benchmark names and numbers are shown; no model outputs or task text appear on this site.</p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="more">
+        <h2 id="more">Details</h2>
+        <details>
+          <summary>Methods and limits</summary>
+          <p>Model fits use statsmodels variational Bayes for the paper's per-benchmark logit model, not NUTS. Scores per half are smoothed log odds of the success rate. R is the mean Pearson correlation across random task splits, with a bootstrap over models for the interval.</p>
+          <ul>
+            <li>n = 4 benchmarks; a real miss the size of the pooled estimate cannot be separated from zero at this width.</li>
+            <li>On gaia and onlinemind2web Eq. 3 predicted almost no reliability, 0.004 and 0.019, so d there mostly measures noise around zero.</li>
+            <li>The first sealed run was stopped by a 3600 s driver timeout after 2 of 4 benchmarks (corebench_hard took 135.6 s, gaia 1870.7 s). Amendment 1 ran the other 2 with the same sealed functions and seeds.</li>
+          </ul>
+        </details>
+        <details>
+          <summary>Checks and what is not run</summary>
+          <ul>
+            <li>A separate validator recomputed Eq. 3, d and pooled D from the raw rows and rejected 8 of 8 planted corruptions. It does not recompute R.</li>
+            <li>A clean rerun of 2 of 4 benchmarks matched 26 of 26 compared fields within 0.01, largest difference 1.7e-6.</li>
+            <li>Not run: the rerun of gaia and onlinemind2web, about 75 minutes, and NUTS fits as an estimator control.</li>
+          </ul>
+        </details>
+        <details>
+          <summary>Evidence: every claim on this page</summary>
+          <ol id="claims" class="claims"></ol>
+        </details>
+        <details>
+          <summary>Sources and licenses</summary>
+          <ul>
+            <li>Paper: Hardy, Azam, Reuel, Kochenderfer and Koyejo, "Agent Evaluation Reliability: More Tasks Won't (Always) Fix An Agent Leaderboard", <a href="https://arxiv.org/abs/2610.00651">arXiv 2610.00651</a>.</li>
+            <li>Code and data: <a href="https://github.com/hardy-education/scaffold_eval">scaffold_eval</a> at commit e7ec464, MIT license; the response matrix comes from the public <a href="https://hal.cs.princeton.edu/">HAL leaderboard</a> release. The upstream R code was read, not run.</li>
+            <li>Interface review used the Unslop signs list by Damir Sokolovsky, CC BY 4.0.</li>
+          </ul>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of "Agent Evaluation Reliability: More Tasks Won't (Always) Fix An Agent Leaderboard"; not affiliated with or endorsed by its authors.</p>
+  </footer>
+<p style="padding:1rem;text-align:center;font:inherit"><a href="https://github.com/Harsh23Kashyap/eq3-split-half-check">Source and supplied research evidence</a></p></body>
+</html>

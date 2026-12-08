@@ -1,0 +1,69 @@
+{
+ "label": "clean rerun",
+ "environment": "same locked environment (environment/.venv from environment/uv.lock, no rebuild); python -B, PYTHONDONTWRITEBYTECODE=1, PYTHONPYCACHEPREFIX set to an empty directory so no stale bytecode is read, PYTHONHASHSEED=0; new run directory results/rerun/",
+ "commands": [
+  "cd ../../toolkit && python3 -m prt heavy -- /usr/bin/env PYTHONDONTWRITEBYTECODE=1 PYTHONPYCACHEPREFIX=./results/rerun/empty-pycache PYTHONHASHSEED=0 ./environment/.venv/bin/python -B ./scripts/rerun_clean.py corebench_hard scicode"
+ ],
+ "scope": "2 of 4 cohort benchmarks rerun: corebench_hard, scicode",
+ "complete": false,
+ "compared": [
+  "corebench_hard/n_tasks",
+  "corebench_hard/n_models",
+  "corebench_hard/vc/I",
+  "corebench_hard/vc/M",
+  "corebench_hard/vc/A",
+  "corebench_hard/vc/IM",
+  "corebench_hard/vc/IA",
+  "corebench_hard/vc/MA",
+  "corebench_hard/eq3_pred_half",
+  "corebench_hard/r_mean",
+  "corebench_hard/r_lo",
+  "corebench_hard/r_hi",
+  "corebench_hard/d",
+  "scicode/n_tasks",
+  "scicode/n_models",
+  "scicode/vc/I",
+  "scicode/vc/M",
+  "scicode/vc/A",
+  "scicode/vc/IM",
+  "scicode/vc/IA",
+  "scicode/vc/MA",
+  "scicode/eq3_pred_half",
+  "scicode/r_mean",
+  "scicode/r_lo",
+  "scicode/r_hi",
+  "scicode/d"
+ ],
+ "excluded_fields": [
+  "seconds"
+ ],
+ "tolerances": {
+  "exact": [
+   "n_tasks",
+   "n_models"
+  ],
+  "abs": {
+   "vc/I": 0.01,
+   "vc/M": 0.01,
+   "vc/A": 0.01,
+   "vc/IM": 0.01,
+   "vc/IA": 0.01,
+   "vc/MA": 0.01,
+   "eq3_pred_half": 0.01,
+   "r_mean": 0.01,
+   "r_lo": 0.01,
+   "r_hi": 0.01,
+   "d": 0.01
+  }
+ },
+ "max_abs_difference": 1.7224447894648165e-06,
+ "pooled_D_compared": false,
+ "matched": true,
+ "differences": [],
+ "unrun": [
+  "cd ../../toolkit && python3 -m prt heavy -- /usr/bin/env PYTHONDONTWRITEBYTECODE=1 PYTHONPYCACHEPREFIX=./results/rerun/empty-pycache PYTHONHASHSEED=0 ./environment/.venv/bin/python -B ./scripts/rerun_clean.py gaia",
+  "cd ../../toolkit && python3 -m prt heavy -- /usr/bin/env PYTHONDONTWRITEBYTECODE=1 PYTHONPYCACHEPREFIX=./results/rerun/empty-pycache PYTHONHASHSEED=0 ./environment/.venv/bin/python -B ./scripts/rerun_clean.py onlinemind2web"
+ ],
+ "unrun_reason": "time box: gaia took 1870.7 s and onlinemind2web 2650.8 s in the sealed run; without them the pooled D is not re-derived, so the D within 0.01 rule is not yet checked",
+ "control": "the protocol's control is Eq. 3 from the same fit; it is rerun inside every row (eq3_pred_half)"
+}

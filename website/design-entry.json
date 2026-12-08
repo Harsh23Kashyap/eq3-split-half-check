@@ -1,0 +1,9 @@
+{
+ "slug": "eq3-split-half-check",
+ "institution": "Stanford University",
+ "area": "AI evaluation: agent leaderboard reliability",
+ "accent": "#a5604f",
+ "type_pairing": "Superclarendon headings / Charter text / Menlo figures",
+ "archetype": "marked-scorecard split: question and the paper result left, split-half dumbbell right",
+ "signature": "grader's mark: a terracotta tick joining each predicted dot to its observed bar"
+}
