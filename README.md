@@ -63,7 +63,7 @@ The fits read data/hal_response_matrix.csv from hardy-education/scaffold_eval at
 
 Our code is MIT (LICENSE). The data and the paper's reference code come from hardy-education/scaffold_eval (MIT); no upstream code is copied. See THIRD_PARTY_NOTICES.md and DATA_AND_LICENSES.md.
 
-Written with AI assistance; every number comes from files in results/. This is an independent check, not affiliated with or endorsed by the paper's authors or their institutions.
+Every number comes from the saved files in `results/`. This is an independent check, not affiliated with or endorsed by the paper's authors or their institutions.
 
 ## Running the scripts from this repository
 
