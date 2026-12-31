@@ -1,5 +1,7 @@
 # Does Eq. 3 predict held-out ranking agreement? A split-half check of agent evaluation reliability
 
+[Open the interactive study](https://harsh23kashyap.github.io/eq3-split-half-check/)
+
 This repository checks one prediction from Hardy, Azam, Reuel, Kochenderfer and Koyejo, "Agent Evaluation Reliability: More Tasks Won't (Always) Fix An Agent Leaderboard" (arXiv 2610.00651v1). The paper fits a generalizability-theory model to agent benchmark results and gives Eq. 3, a closed-form reliability for model rankings. We reimplement the Eq. 2 model in Python, fit it by variational Bayes (statsmodels), and test Eq. 3 against agreement we can observe directly.
 
 ## Question

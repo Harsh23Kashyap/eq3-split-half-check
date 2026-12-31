@@ -3,7 +3,6 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex">
   <meta name="color-scheme" content="light dark">
   <title>Split-half check of an agent leaderboard reliability formula</title>
   <meta name="description" content="Does Eq. 3 of an agent evaluation reliability paper predict the agreement seen between two disjoint task halves? An independent check on held-out HAL benchmarks.">
@@ -15,16 +14,17 @@
   <header class="masthead">
     <p class="kicker">Independent study of arXiv 2610.00651, agent evaluation reliability</p>
   </header>
-  <main id="main">
+  <main id="main" tabindex="-1">
     <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
     <div id="error" hidden>
-      <p>The saved results could not be loaded. The file data.json was missing or not valid, so no numbers are shown.</p>
+      <p>Couldn’t load the saved results. Check your connection and try again.</p>
       <button id="retry" type="button">Retry</button>
     </div>
     <div id="app" hidden>
       <section class="lead" aria-labelledby="q">
         <div class="lead-text">
-          <h1 id="q">Does the paper's reliability formula predict how well two halves of a benchmark agree?</h1>
+          <h1 id="q">Can the reliability formula predict split-half agreement?</h1>
+      <p><strong>Observed agreement fell below the prediction on average across four held-out benchmarks. The uncertainty interval includes zero.</strong></p>
           <p class="finding">On 4 held-out benchmarks, the observed agreement between two disjoint task halves was on average 0.197 below the Eq. 3 prediction: pooled D = <span class="fig">-0.197</span>, 95% interval <span class="fig">-0.431</span> to <span class="fig">0.037</span>.</p>
           <p>By our sealed protocol that is inconclusive. The hypothesis needed the upper bound below <span class="fig">-0.15</span>, and it is <span class="fig">0.037</span>.</p>
           <p class="control">Control: the Eq. 3 prediction from the same fit on the same data, the hollow dot on each row of the chart.</p>
@@ -127,5 +127,5 @@
     <p>Built by Harsh Kashyap.</p>
     <p>An independent study of "Agent Evaluation Reliability: More Tasks Won't (Always) Fix An Agent Leaderboard"; not affiliated with or endorsed by its authors.</p>
   </footer>
-<p style="padding:1rem;text-align:center;font:inherit"><a href="https://github.com/Harsh23Kashyap/eq3-split-half-check">Source and supplied research evidence</a></p></body>
+</body>
 </html>
